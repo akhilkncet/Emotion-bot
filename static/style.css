@@ -1,0 +1,99 @@
+/* simplified OpenWebUI-style chat CSS */
+
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: var(--surface-1);
+    color: var(--fg-1);
+}
+
+.app-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 1rem;
+}
+
+.chat-window {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 800px;
+    height: 90vh;
+    border: 1px solid var(--gray-3);
+    border-radius: 8px;
+    background: var(--surface-2);
+    overflow: hidden;
+}
+
+.message-list {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.message {
+    max-width: 75%;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    white-space: pre-wrap;
+    line-height: 1.4;
+}
+
+.message.user {
+    align-self: flex-end;
+    background: var(--blue-4);
+    color: var(--fg-0);
+}
+
+.message.bot {
+    align-self: flex-start;
+    background: var(--gray-5);
+    color: var(--fg-0);
+}
+
+.input-form {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-top: 1px solid var(--gray-3);
+    background: var(--surface-3);
+}
+
+.input-form textarea {
+    flex: 1;
+    resize: none;
+    padding: 0.75rem;
+    border: 1px solid var(--gray-3);
+    border-radius: 6px;
+    background: var(--surface-1);
+    color: var(--fg-1);
+    font-size: 1rem;
+}
+
+.input-form button {
+    padding: 0 1rem;
+    border: none;
+    border-radius: 6px;
+    background: var(--blue-6);
+    color: var(--fg-0);
+    cursor: pointer;
+}
+
+.input-form button:hover {
+    background: var(--blue-7);
+}
+
+/* scroll bar styling */
+.message-list::-webkit-scrollbar {
+    width: 8px;
+}
+.message-list::-webkit-scrollbar-thumb {
+    background: var(--gray-4);
+    border-radius: 4px;
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emotion Chatbot</title>
+<link rel="stylesheet" href="https://unpkg.com/open-props" />
+<link rel="stylesheet" href="https://unpkg.com/open-props/normalize.min.css" />
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app-container">
+    <div class="chat-window">
+      <div id="message-list" class="message-list"></div>
+      <form id="input-form" class="input-form">
+        <textarea id="user-input" placeholder="Type a message..." rows="2"></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+<script>
+const form = document.getElementById('input-form');
+const messageList = document.getElementById('message-list');
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const input = document.getElementById('user-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage('user', text);
+  input.value = '';
+
+  const resp = await fetch('/get', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ msg: text })
+  });
+  const answer = await resp.text();
+  addMessage('bot', answer);
+});
+
+function addMessage(author, text) {
+  const msgDiv = document.createElement('div');
+  msgDiv.classList.add('message', author);
+  msgDiv.textContent = text;
+  messageList.appendChild(msgDiv);
+  messageList.scrollTop = messageList.scrollHeight;
+}
+</script>
+</body>
+</html>
